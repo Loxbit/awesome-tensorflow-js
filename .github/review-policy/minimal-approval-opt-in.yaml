@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Merge into a repository's settings only after its maintainers opt in.
+reviews:
+  auto_approvals:
+    enabled: true
+    approve_on_skipped_review: false
+    allow_author_approval: false
+    max_merge_risk: "minimal"
+    max_security_risk: "minimal"
+    overrides:
+      - paths: ["**"]
+        max_merge_risk: "minimal"
+        max_security_risk: "minimal"
