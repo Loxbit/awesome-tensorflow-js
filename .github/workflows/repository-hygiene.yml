@@ -33,6 +33,9 @@ jobs:
       - name: Test code owner selection
         run: ruby .github/scripts/test-select-codeowners.rb
 
+      - name: Test review policy audits
+        run: ruby .github/scripts/test-review-audits.rb
+
       - name: Prepare advisory review packet
         if: github.event_name == 'pull_request'
         continue-on-error: true

@@ -44,7 +44,7 @@ def continuity_issues(repo)
     issues << "GitHub reports #{errors.size} CODEOWNERS error(s)" unless errors.empty?
   end
 
-  rules = github("repos/#{name}/rules/branches/#{branch}")
+  rules = github("repos/#{name}/rules/branches/#{branch}", paginate: true)
   review = rules.select { |rule| rule.fetch('type') == 'pull_request' }.map { |rule| rule.fetch('parameters') }
   unless review.any? { |rule| rule['require_code_owner_review'] == true } &&
          review.any? { |rule| rule.fetch('required_approving_review_count', 0).positive? }

@@ -5,6 +5,7 @@ require 'uri'
 require_relative 'validate-review-policy'
 
 ORG = 'Loxbit'.freeze
+APPROVALS_DISABLED_REPO = 'loxbit/awesome-tensorflow-js'.freeze
 
 def github(path, *options)
   output, status = Open3.capture2('gh', 'api', '--hostname', 'github.com', *options, path)
@@ -98,6 +99,9 @@ begin
 
     config = YAML.safe_load(result.fetch('yaml'))
     differences = ReviewPolicy.differences(policy, config) + ReviewPolicy.coverage_exclusions(config)
+    if name.downcase == APPROVALS_DISABLED_REPO
+      differences += ReviewPolicy.differences({ 'reviews' => { 'auto_approvals' => { 'enabled' => false } } }, config)
+    end
     if differences.empty?
       puts "#{label}: policy matches"
       false

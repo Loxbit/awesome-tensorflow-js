@@ -60,4 +60,10 @@ ruby .github/scripts/validate-review-policy.rb
 ruby .github/scripts/audit-review-policy.rb
 ```
 
-The validator also runs in repository CI. The audit is read only. Run it with `gh` authenticated to an account that can list all Loxbit repositories and organization counts, and provide a [CodeRabbit API key](https://docs.coderabbit.ai/api/authentication) with configuration read access through the `CODERABBIT_API_KEY` environment variable. Use `--eu` for the EU API region and `--workspace-key` for a workspace API token. The audit checks active repositories of both visibilities and exits nonzero for missing access, incomplete inventory, or policy drift. It checks effective configuration values; confirm the override source, rulesets, and actual check publication separately. Run it from a private terminal because it lists accessible repository names. Re-run after changing the policy or onboarding repositories.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:dd9e37534d35be75feb36ac314f870456b03b2b6ac72e82ce28c00a2bcc50cbf -->
+
+The validator also runs in repository CI. The audit is read only. Run it with `gh` authenticated to an account that can list all Loxbit repositories and organization counts, and provide a [CodeRabbit API key](https://docs.coderabbit.ai/api/authentication) with configuration read access through the `CODERABBIT_API_KEY` environment variable. Use `--eu` for the EU API region and `--workspace-key` for a workspace API token. The audit checks active repositories of both visibilities and exits nonzero for missing access, incomplete inventory, or policy drift. The audit compares effective settings with the global overrides and separately requires `reviews.auto_approvals.enabled` to be false for Awesome TensorFlowJS. Matching the global overrides alone does not verify that repository setting. Confirm the override source, rulesets, and actual check publication separately. Run it from a private terminal because it lists accessible repository names. Re-run after changing the policy or onboarding repositories.
+
+<!-- /coderabbit-ai-generated:v1 -->
