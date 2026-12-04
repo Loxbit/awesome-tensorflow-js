@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Apply in the Loxbit CodeRabbit Global overrides editor. See review-policy.md.
+tone_instructions: >-
+  Use formal, concise, and respectful language in Loxbit reviews. Explain the
+  evidence, impact, and recommended remediation. Avoid humor, emojis, and speculation.
+
+reviews:
+  profile: "assertive"
+  poem: false
+  in_progress_fortune: false
+  review_progress: true
+  commit_status: true
+  fail_commit_status: true
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    drafts: false
+    base_branches: [".*"]
+
+  # This caps approval wherever a repository enables it. It does not opt repositories in.
+  auto_approvals:
+    approve_on_skipped_review: false
+    allow_author_approval: false
+    max_merge_risk: "minimal"
+    max_security_risk: "minimal"
+    # CodeRabbit uses the strictest matching limit. Match every changed path.
+    overrides:
+      - paths: ["**"]
+        max_merge_risk: "minimal"
+        max_security_risk: "minimal"
+
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Review for correctness and security. Check authorization, trust boundaries,
+        secret exposure, dependency changes, access to sensitive data, and CI permissions
+        where relevant. Report credible findings at any severity, with evidence, impact,
+        and remediation. Omit preference-only comments. Never reproduce secret values.
+        For verified defects, describe the root cause and a regression check that would
+        detect recurrence. Identify missing evidence without inferring a passing check.
+
+  tools:
+    gitleaks:
+      enabled: true
+    opengrep:
+      enabled: true
+    trivy:
+      enabled: true
+    zizmor:
+      enabled: true
