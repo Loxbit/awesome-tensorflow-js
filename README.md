@@ -1,5 +1,13 @@
 # Awesome TensorFlowJS [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:329a321cc764d7b66f16419986e15ace49c133658f72b3459084e74698e99134 -->
+
+[![Loxbit Review Policy](https://img.shields.io/badge/Loxbit-Review%20Policy-254a70)](.github/review-policy/review-policy.md) [![Loxbit Security Review](https://img.shields.io/badge/Loxbit-Security%20Review-17624d)](.github/review-policy/review-policy.md#security-review)
+
+<!-- /coderabbit-ai-generated:v1 -->
+
 TensorFlow.js is [an open source software library](https://github.com/tensorflow/tfjs) to develop machine learning models in JavaScript, and use machine learning
 (training and inference) directly in the browser or Node.js.
 

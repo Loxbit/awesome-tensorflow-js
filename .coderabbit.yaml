@@ -2,9 +2,17 @@
 # Documentation-first TensorFlow.js resource directory.
 # Human approval and CI are separate merge gates; an AI review never replaces them.
 language: "en-US"
+tone_instructions: >-
+  Use formal, concise, and respectful language in Loxbit reviews. Explain the
+  evidence, impact, and recommended remediation. Avoid humor, emojis, and speculation.
 
 reviews:
-  profile: "chill"
+  profile: "assertive"
+  poem: false
+  in_progress_fortune: false
+  review_progress: true
+  commit_status: true
+  fail_commit_status: true
   auto_review:
     enabled: true
     auto_incremental_review: true
@@ -14,10 +22,27 @@ reviews:
     base_branches:
       - ".*"
 
-  # A single global setting avoids redundant, potentially invalid overrides.
-  # Never replace a maintainer's approval with a bot approval.
+  # Maintainers retain approval authority in this repository.
   auto_approvals:
     enabled: false
+    approve_on_skipped_review: false
+    allow_author_approval: false
+    max_merge_risk: "minimal"
+    max_security_risk: "minimal"
+    overrides:
+      - paths: ["**"]
+        max_merge_risk: "minimal"
+        max_security_risk: "minimal"
+
+  tools:
+    gitleaks:
+      enabled: true
+    opengrep:
+      enabled: true
+    trivy:
+      enabled: true
+    zizmor:
+      enabled: true
 
   pre_merge_checks:
     # There is no application source code or docstring surface in this repository.
@@ -44,6 +69,14 @@ reviews:
           Do not flag unrelated or pre-existing README.md imperfections.
 
   path_instructions:
+    - path: "**"
+      instructions: |
+        Review for correctness and security. Check authorization, trust boundaries,
+        secret exposure, dependency changes, access to sensitive data, and CI permissions
+        where relevant. Report credible findings at any severity, with evidence, impact,
+        and remediation. Omit preference-only comments. Never reproduce secret values.
+        For verified defects, describe the root cause and a regression check that would
+        detect recurrence. Identify missing evidence without inferring a passing check.
     - path: "README.md"
       instructions: |
         Review added or materially modified lines only. For new resources,
@@ -61,8 +94,8 @@ reviews:
     - path: ".coderabbit.yaml"
       instructions: |
         Validate settings against the current CodeRabbit schema. Retain
-        automatic reviews and keep automatic approvals disabled. If an
-        auto-approval override is added, require nonempty teams or paths.
+        automatic reviews, keep automatic approvals disabled in this repository,
+        and ensure no approval exception can permit more than Minimal risk.
         Flag contradictory or duplicated rules, and do not conflate a
         CodeRabbit review with independent approval or successful CI.
     - path: ".github/workflows/**"
